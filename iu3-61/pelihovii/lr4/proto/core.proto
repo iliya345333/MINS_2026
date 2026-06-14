@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package delivery.core;
+
+message Empty {}
+
+message Zone {
+  int32 id = 1;
+  string name = 2;
+  int32 eta = 3;
+}
+
+message Courier {
+  int32 id = 1;
+  string name = 2;
+  bool available = 3;
+}
+
+message Order {
+  int32 id = 1;
+  string customer = 2;
+  int32 zone_id = 3;
+  repeated string items = 4;
+  string status = 5;
+  int32 courier_id = 6;
+  int32 eta = 7;
+  repeated string history = 8;
+}
+
+message SimpleResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message OrderResponse {
+  bool success = 1;
+  string message = 2;
+  Order order = 3;
+}
+
+message CreateOrderRequest {
+  string customer = 1;
+  int32 zone_id = 2;
+  repeated string items = 3;
+}
+
+message ChangeStatusRequest {
+  int32 order_id = 1;
+  string status = 2;
+}
+
+message AssignCourierRequest {
+  int32 order_id = 1;
+}
+
+message SetStrategyRequest {
+  string mode = 1;
+}
+
+message ListOrdersResponse {
+  repeated Order orders = 1;
+}
+
+message ListZonesResponse {
+  bool success = 1;
+  string message = 2;
+  repeated Zone zones = 3;
+}
+
+message ListCouriersResponse {
+  bool success = 1;
+  string message = 2;
+  repeated Courier couriers = 3;
+}
+
+message QuickEstimateRequest {
+  string customer = 1;
+  int32 zone_id = 2;
+  repeated string items = 3;
+  bool urgent = 4;
+  bool big_order = 5;
+  bool promo_day = 6;
+}
+
+message EstimateResponse {
+  bool success = 1;
+  string message = 2;
+  int32 total = 3;
+  int32 eta = 4;
+  string zone_name = 5;
+  int32 item_count = 6;
+}
+
+service CoreService {
+  rpc CreateOrder(CreateOrderRequest) returns (OrderResponse);
+  rpc ChangeStatus(ChangeStatusRequest) returns (OrderResponse);
+  rpc AssignCourier(AssignCourierRequest) returns (OrderResponse);
+  rpc SetStrategy(SetStrategyRequest) returns (SimpleResponse);
+  rpc ListOrders(Empty) returns (ListOrdersResponse);
+  rpc ListZones(Empty) returns (ListZonesResponse);
+  rpc ListCouriers(Empty) returns (ListCouriersResponse);
+  rpc QuickEstimate(QuickEstimateRequest) returns (EstimateResponse);
+}

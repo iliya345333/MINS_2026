@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package delivery.reference;
+
+message Empty {}
+
+message ZoneRequest {
+  int32 zone_id = 1;
+}
+
+message Zone {
+  int32 id = 1;
+  int32 name = 2;
+  int32 eta = 3;
+}
+
+message ZoneResponse {
+  bool found = 1;
+  string message = 2;
+  Zone zone = 3;
+}
+
+message ListZonesResponse {
+  repeated Zone zones = 1;
+}
+
+message Courier {
+  int32 id = 1;
+  string name = 2;
+  bool available = 3;
+}
+
+message ListCouriersResponse {
+  repeated Courier couriers = 1;
+}
+
+message ReserveCourierResponse {
+  bool success = 1;
+  string message = 2;
+  Courier courier = 3;
+}
+
+service ReferenceService {
+  rpc GetZone(ZoneRequest) returns (ZoneResponse);
+  rpc ListZones(Empty) returns (ListZonesResponse);
+  rpc ListCouriers(Empty) returns (ListCouriersResponse);
+  rpc ReserveAvailableCourier(Empty) returns (ReserveCourierResponse);
+}
